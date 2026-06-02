@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BitGo — Earn</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0E1A;--s1:#10141F;--s2:#151B2A;--s3:#1A2236;
+  --bd:#1E2840;--bd2:#263350;
+  --t1:#E6EDF8;--t2:#A4B8CC;--t3:#5A7290;--t4:#344D68;--t5:#1C3050;
+  --blue:#3B7FF5;--blue-d:#2B6AE0;--blue-lt:rgba(59,127,245,.1);--blue-bd:rgba(59,127,245,.22);
+  --green:#2ECC94;--green-lt:rgba(46,204,148,.1);--green-bd:rgba(46,204,148,.22);
+  --amber:#F5A623;--amber-lt:rgba(245,166,35,.1);--amber-bd:rgba(245,166,35,.22);
+  --purple:#9B7EF8;--purple-lt:rgba(155,126,248,.1);--purple-bd:rgba(155,126,248,.22);
+  --orange:#F58A3B;--orange-lt:rgba(245,138,59,.1);--orange-bd:rgba(245,138,59,.22);
+  --sb-w:196px;
+}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Inter',sans-serif;font-size:13px;background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ── SIDEBAR ── */
+.app{display:flex;height:100vh;overflow:hidden}
+.sb{width:var(--sb-w);flex-shrink:0;background:var(--bg);border-right:1px solid var(--bd);display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
+.sb::-webkit-scrollbar{display:none}
+.sb-logo{display:flex;align-items:center;gap:8px;padding:14px 12px 12px;border-bottom:1px solid var(--bd)}
+.sb-mark{width:26px;height:26px;border-radius:7px;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;flex-shrink:0}
+.sb-nm{font-weight:700;font-size:15px;letter-spacing:-.3px}
+.sb-ent{padding:6px 8px;border-bottom:1px solid var(--bd)}
+.sb-ec{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--t5);padding:0 3px;margin-bottom:2px}
+.sb-es{display:flex;align-items:center;justify-content:space-between;padding:4px 5px;color:var(--t3);font-size:12px;cursor:pointer}
+.sb-nav{flex:1;padding:4px 6px}
+.sb-bot{padding:4px 6px 8px;border-top:1px solid var(--bd)}
+.ni{display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:6px;color:var(--t4);font-size:12.5px;cursor:pointer;transition:all .1s}
+.ni:hover{background:rgba(255,255,255,.04);color:var(--t2)}
+.ni.on{background:rgba(59,127,245,.09);color:#6AA0FF;font-weight:600}
+.ni-ico{width:15px;text-align:center;font-size:12px;flex-shrink:0;opacity:.45}
+.ni.on .ni-ico{opacity:1}
+.ni-bdg{margin-left:auto;background:var(--blue);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:9px}
+.ni-div{height:1px;background:var(--bd);margin:3px 0}
+.sb-sub{padding:0 0 2px 22px}
+.sb-sub .ni{font-size:12px;padding:5px 7px;color:var(--t4)}
+.sb-sub .ni:hover{background:none;color:var(--t3)}
+.sb-more{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--t5);padding:9px 9px 3px}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{height:50px;flex-shrink:0;border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 20px;gap:10px}
+.tb-search{flex:1;display:flex;align-items:center;gap:8px;background:var(--s1);border:1px solid var(--bd);padding:0 12px;border-radius:8px;height:32px;color:var(--t3);font-size:12px}
+.tb-sl{flex:1;pointer-events:none}
+.tb-kbd{display:flex;gap:2px}
+.tb-kbd kbd{font-size:9px;background:var(--s2);border:1px solid var(--bd2);border-radius:3px;padding:1px 5px;color:var(--t4);font-family:inherit}
+.tb-r{display:flex;align-items:center;gap:7px}
+.btn-mv{background:var(--s2);color:var(--t1);border:1px solid var(--bd2);border-radius:7px;padding:6px 13px;font-size:12.5px;font-weight:600;white-space:nowrap;transition:background .12s}
+.btn-mv:hover{background:var(--bd2)}
+.tb-ico{width:32px;height:32px;border-radius:7px;background:var(--s1);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;color:var(--t3)}
+.scroll{flex:1;overflow-y:auto}
+
+/* ── HERO ── */
+.hero{padding:32px 28px 28px;border-bottom:1px solid var(--bd);position:relative}
+.hero-toggle{position:absolute;top:16px;right:20px;display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;font-size:11px;color:var(--t4);border:1px solid var(--bd);background:var(--s1);transition:all .12s}
+.hero-toggle:hover{color:var(--t2);border-color:var(--bd2)}
+.htdot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.h-potential{display:none}
+.hp-h{font-family:'DM Sans',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.6px;line-height:1.2;color:var(--t1);margin-bottom:10px}
+.hp-h em{font-style:italic;color:var(--t3)}
+.hp-sub-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hp-amount{font-size:14.5px;color:var(--t2)}
+.hp-amount strong{color:var(--green);font-weight:600}
+.see-opps-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--green);border:1px solid var(--green-bd);background:var(--green-lt);transition:all .15s;white-space:nowrap;flex-shrink:0}
+.see-opps-btn:hover{background:var(--green);color:var(--bg)}
+.h-performance{display:block}
+.hpl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--t4);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.hpl::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(46,204,148,.5)}
+.hpfig{display:flex;align-items:baseline;gap:5px;margin-bottom:7px}
+.hpnum{font-family:'JetBrains Mono',monospace;font-size:46px;font-weight:600;color:var(--t1);letter-spacing:-2px;line-height:1}
+.hpunit{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:400;color:var(--t3);letter-spacing:-1px}
+.hpmeta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t3)}
+.hmv{color:var(--green);font-weight:600;font-family:'JetBrains Mono',monospace}
+.hmd{color:var(--t5)}
+
+/* ── TRUST ── */
+.trust{display:flex;align-items:center;padding:0 28px;border-bottom:1px solid var(--bd);background:var(--s1);overflow-x:auto;scrollbar-width:none}
+.trust::-webkit-scrollbar{display:none}
+.ti{display:flex;align-items:center;gap:6px;padding:9px 18px;font-size:11.5px;color:var(--t3);white-space:nowrap;flex-shrink:0}
+.ti:first-child{padding-left:0}
+.ti+.ti{border-left:1px solid var(--bd)}
+
+/* ── BODY ── */
+.body{padding:24px 28px 60px}
+
+/* ── SECTION HEADER with escape nav ── */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sec-title{font-size:15px;font-weight:700;color:var(--t1);letter-spacing:-.2px}
+
+/* Escape hatch nav — tertiary, top-right */
+.esc-nav{display:flex;align-items:center;gap:3px}
+.esc-nav-link{
+  display:flex;align-items:center;gap:4px;
+  font-size:11.5px;font-weight:500;color:var(--t4);
+  padding:5px 10px;border-radius:6px;
+  border:1px solid transparent;background:none;
+  transition:all .12s;white-space:nowrap;
+}
+.esc-nav-link:hover{color:var(--t2);border-color:var(--bd);background:var(--s1)}
+
+/* ── TOP MOVES ── */
+.tm-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ctrl-grp{display:flex;background:var(--s1);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.ctrl-btn{padding:6px 13px;font-size:12px;font-weight:500;color:var(--t3);background:none;transition:all .12s;white-space:nowrap}
+.ctrl-btn+.ctrl-btn{border-left:1px solid var(--bd)}
+.ctrl-btn.on{background:var(--s3);color:var(--t1);font-weight:600}
+.ctrl-btn:not(.on):hover{color:var(--t2)}
+
+/* Tab description — fades on switch */
+.tab-desc{
+  font-size:12.5px;color:var(--t3);
+  margin-bottom:18px;line-height:1.5;
+  transition:opacity .18s;
+  min-height:20px;
+}
+
+/* Move cards */
+.move-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.move-card{background:var(--s1);border:1px solid var(--bd);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .18s}
+.move-card:hover{border-color:var(--bd2)}
+.mc-accent{height:3px}
+.mc-body{padding:16px 18px;flex:1;display:flex;flex-direction:column}
+.mc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.mc-id{display:flex;align-items:center;gap:9px}
+.mc-ico{width:32px;height:32px;border-radius:50%;background:var(--s2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.mc-nm{font-size:13px;font-weight:600;color:var(--t1)}
+.mc-qty{font-size:11px;color:var(--t4);margin-top:2px}
+.mc-ptag{padding:2px 8px;border-radius:5px;font-size:10.5px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.mc-ptag.staking{background:var(--amber-lt);color:var(--amber);border:1px solid var(--amber-bd)}
+.mc-ptag.vaults{background:var(--purple-lt);color:var(--purple);border:1px solid var(--purple-bd)}
+.mc-ptag.lending{background:var(--orange-lt);color:var(--orange);border:1px solid var(--orange-bd)}
+.mc-returns{margin-bottom:12px}
+.mc-annual{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:600;letter-spacing:-1px;line-height:1}
+.mc-apy-txt{font-size:12px;color:var(--t3);margin-top:4px;font-family:'JetBrains Mono',monospace}
+.mc-apy-txt strong{color:var(--t2);font-weight:600}
+.mc-meta{display:flex;align-items:center;gap:7px;margin-bottom:16px;flex:1;flex-wrap:wrap}
+.rpill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:600}
+.rpill.con{background:var(--green-lt);color:var(--green);border:1px solid var(--green-bd)}
+.rpill.mod{background:var(--amber-lt);color:var(--amber);border:1px solid var(--amber-bd)}
+.lpill{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--t3);background:rgba(255,255,255,.04);padding:3px 8px;border-radius:5px}
+.ldot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.mc-cta{display:block;width:100%;padding:10px;border-radius:8px;font-size:13px;font-weight:600;text-align:center;transition:opacity .13s;margin-bottom:7px;color:#fff}
+.mc-cta:hover{opacity:.88}
+.mc-alt{display:block;width:100%;text-align:center;font-size:11.5px;color:var(--t4);transition:color .12s;padding:4px 0}
+.mc-alt:hover{color:var(--t2)}
+
+/* Projections */
+.proj-panel{display:none;background:var(--s1);border:1px solid var(--bd);border-radius:13px;padding:18px 20px 14px;margin-bottom:28px}
+.proj-panel.show{display:block}
+.proj-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.proj-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pl-i{display:flex;align-items:center;gap:6px;font-size:11.5px}
+.pl-line{width:16px;height:2.5px;border-radius:2px;flex-shrink:0}
+.pl-lbl{color:var(--t3)}
+.pl-val{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--t2);font-size:11px}
+.ptc{display:flex;background:var(--bg);border:1px solid var(--bd);border-radius:7px;overflow:hidden;flex-shrink:0}
+.ptc-btn{padding:4px 9px;font-size:11px;font-weight:500;color:var(--t4);background:none;transition:all .1s}
+.ptc-btn+.ptc-btn{border-left:1px solid var(--bd)}
+.ptc-btn.on{background:rgba(255,255,255,.06);color:var(--t1);font-weight:600}
+.proj-svg{position:relative;width:100%;height:176px}
+.proj-tt{position:absolute;pointer-events:none;background:var(--s2);border:1px solid var(--bd2);border-radius:9px;padding:10px 13px;z-index:40;display:none;min-width:188px;box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:11.5px}
+.tt-mo{font-size:9.5px;font-weight:700;color:var(--t4);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px}
+.tt-row{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.tt-dot{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.tt-lbl{color:var(--t3);flex:1;font-size:11px}
+.tt-val{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--t1)}
+
+/* ══════════════════════════════
+   MATRIX TABLE
+══════════════════════════════ */
+.opps-section{margin-bottom:0}
+.opps-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.opps-search-wrap{display:flex;align-items:center;gap:7px;background:var(--s1);border:1px solid var(--bd);padding:0 12px;border-radius:8px;height:34px;color:var(--t3);transition:border-color .12s;flex:0 0 210px}
+.opps-search-wrap:focus-within{border-color:var(--bd2)}
+.opps-search-wrap input{background:none;border:none;outline:none;color:var(--t1);font-size:12px;font-family:inherit;width:100%}
+.opps-search-wrap input::placeholder{color:var(--t4)}
+.filter-wrap{position:relative}
+.filter-btn{display:flex;align-items:center;gap:6px;padding:0 13px;height:34px;border-radius:8px;font-size:12px;font-weight:500;color:var(--t2);border:1px solid var(--bd);background:var(--s1);transition:all .12s}
+.filter-btn:hover{border-color:var(--bd2);color:var(--t1)}
+.filter-btn.active{border-color:var(--blue-bd);background:var(--blue-lt);color:var(--blue)}
+.filter-badge{background:var(--blue);color:#fff;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:9px;line-height:1.4}
+.filter-chev{font-size:10px;color:var(--t4);transition:transform .2s}
+.filter-chev.open{transform:rotate(180deg)}
+.filter-panel{position:absolute;top:calc(100% + 6px);left:0;width:240px;z-index:100;background:var(--s2);border:1px solid var(--bd2);border-radius:11px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.45);display:none}
+.filter-panel.open{display:block}
+.fp-sec{margin-bottom:14px}
+.fp-sec:last-of-type{margin-bottom:12px}
+.fp-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--t4);margin-bottom:8px}
+.fp-opts{display:flex;flex-wrap:wrap;gap:5px}
+.fp-opt{padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:500;color:var(--t3);border:1px solid var(--bd);background:var(--s1);transition:all .12s;cursor:pointer}
+.fp-opt:hover{color:var(--t2);border-color:var(--bd2)}
+.fp-opt.on{color:var(--t1);border-color:var(--bd2);background:var(--s3);font-weight:600}
+.fp-div{height:1px;background:var(--bd);margin:12px 0}
+.fp-clear{width:100%;padding:7px;border-radius:7px;font-size:12px;color:var(--t3);border:1px solid var(--bd);background:none;transition:all .12s;text-align:center}
+.fp-clear:hover{color:var(--t1);border-color:var(--bd2)}
+
+/* Matrix */
+.matrix{background:var(--s1);border:1px solid var(--bd);border-radius:13px;overflow:hidden;margin-bottom:20px}
+.m-hd{display:grid;grid-template-columns:175px 1fr 1fr 1fr;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.02)}
+.m-hd-cell{padding:10px 16px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--t4);display:flex;align-items:center;gap:6px}
+.m-hd-cell.prod{border-left:1px solid var(--bd)}
+.hd-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.m-row{display:grid;grid-template-columns:175px 1fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.034)}
+.m-row:last-child{border-bottom:none}
+.m-row.hidden{display:none}
+
+/* Asset cell */
+.m-asset{
+  padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px;
+  transition:background .12s;
+}
+/* Non-held asset cell — buy button revealed on hover */
+.m-asset.has-buy{cursor:default}
+.m-asset.has-buy:hover{background:rgba(255,255,255,.02)}
+.ma-row{display:flex;align-items:center;gap:8px}
+.ma-ico{width:28px;height:28px;border-radius:50%;background:var(--s2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.ma-nm{font-size:13px;font-weight:600;color:var(--t1)}
+.ma-ticker{font-size:11px;color:var(--t4);padding-left:36px;margin-top:1px}
+.ma-balance{font-size:11px;color:var(--t4);padding-left:36px}
+
+/* Buy button in asset column — hidden until row hover */
+.asset-buy-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:5px;
+  font-size:11px;font-weight:600;
+  color:var(--green);border:1px solid var(--green-bd);background:var(--green-lt);
+  margin-left:36px;margin-top:5px;width:fit-content;
+  opacity:0;transform:translateY(3px);
+  transition:opacity .16s,transform .16s,background .12s,color .12s;
+  pointer-events:none;
+}
+.m-asset.has-buy:hover .asset-buy-btn{
+  opacity:1;transform:translateY(0);pointer-events:all;
+}
+.asset-buy-btn:hover{background:var(--green);color:var(--bg)}
+
+/* Product cells */
+.m-cell{
+  padding:14px 16px;border-left:1px solid rgba(255,255,255,.035);
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:80px;transition:background .12s;
+}
+.m-cell.interactive{cursor:pointer}
+.m-cell.interactive:hover{background:rgba(255,255,255,.025)}
+.m-cell.info-only{cursor:default;opacity:.38}
+.cell-empty{color:var(--t5);font-size:18px}
+.cell-apy{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:var(--t1);line-height:1;cursor:help}
+.cell-apy.plain{cursor:default}
+.cell-lockup{font-size:11px;color:var(--t3);display:flex;align-items:center;gap:4px;margin-top:3px}
+.cl-dot{width:4px;height:4px;border-radius:50%;flex-shrink:0}
+.cell-earn-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:var(--green);margin-top:3px}
+.ceb-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.cell-action{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:5px 10px;border-radius:6px;font-size:11.5px;font-weight:600;
+  margin-top:7px;width:fit-content;
+  opacity:0;transform:translateY(3px);
+  transition:opacity .16s,transform .16s;pointer-events:none;
+}
+.m-cell.interactive:hover .cell-action{opacity:1;transform:translateY(0);pointer-events:all}
+.cell-action.stake{background:var(--amber-lt);color:var(--amber);border:1px solid var(--amber-bd)}
+.cell-action.stake:hover{background:var(--amber);color:#1A0F00}
+.cell-action.explore{background:var(--purple-lt);color:var(--purple);border:1px solid var(--purple-bd)}
+.cell-action.explore:hover{background:var(--purple);color:#fff}
+.cell-action.lend{background:var(--orange-lt);color:var(--orange);border:1px solid var(--orange-bd)}
+.cell-action.lend:hover{background:var(--orange);color:#1A0800}
+.cell-dual{
+  display:flex;flex-direction:column;gap:5px;margin-top:7px;
+  opacity:0;transform:translateY(3px);
+  transition:opacity .16s,transform .16s;pointer-events:none;
+}
+.m-cell.interactive:hover .cell-dual{opacity:1;transform:translateY(0);pointer-events:all}
+.cell-dual .cell-action{opacity:1;transform:none;pointer-events:all;margin-top:0}
+.cell-manage{font-size:11px;font-weight:500;color:var(--t4);display:inline-flex;align-items:center;gap:3px;transition:color .12s;cursor:pointer}
+.cell-manage:hover{color:var(--t2)}
+
+/* APY tooltip */
+.apy-tt{position:fixed;z-index:500;pointer-events:none;background:var(--s2);border:1px solid var(--bd2);border-radius:10px;padding:11px 14px;min-width:210px;max-width:250px;box-shadow:0 8px 28px rgba(0,0,0,.45);font-size:11.5px;display:none}
+.att-head{font-weight:700;color:var(--t1);margin-bottom:6px;font-size:13px}
+.att-line{font-size:11px;color:var(--t4);margin-top:4px;line-height:1.5}
+
+/* ══════════════════════════════
+   FAQ ACCORDION
+══════════════════════════════ */
+.faq-section{margin-top:36px;padding-top:28px;border-top:1px solid var(--bd)}
+.faq-heading{font-size:15px;font-weight:700;color:var(--t1);letter-spacing:-.2px;margin-bottom:16px}
+.faq-list{display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid var(--bd)}
+.faq-item:first-child{border-top:1px solid var(--bd)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:15px 0;font-size:13.5px;font-weight:500;color:var(--t1);
+  text-align:left;transition:color .12s;background:none;border:none;cursor:pointer;
+}
+.faq-q:hover{color:var(--t2)}
+.faq-chev{
+  font-size:12px;color:var(--t4);flex-shrink:0;
+  transition:transform .22s cubic-bezier(.33,1,.68,1);
+}
+.faq-item.open .faq-chev{transform:rotate(180deg)}
+.faq-item.open .faq-q{color:var(--t1)}
+.faq-a{
+  font-size:13px;color:var(--t3);line-height:1.7;
+  max-height:0;overflow:hidden;
+  transition:max-height .28s cubic-bezier(.33,1,.68,1),padding .22s;
+  padding-bottom:0;
+}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:16px}
+
+/* ── DRAWER ── */
+.drawer-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0);pointer-events:none;transition:background .25s;display:flex;justify-content:flex-end}
+.drawer-ov.open{background:rgba(4,7,16,.7);pointer-events:all}
+.drawer{position:relative;height:100%;width:440px;background:var(--s1);border-left:1px solid var(--bd2);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--bd) transparent;transform:translateX(100%);transition:transform .28s cubic-bezier(.33,1,.68,1);display:flex;flex-direction:column}
+.drawer-ov.open .drawer{transform:translateX(0)}
+.drawer.wide{width:560px}
+.dr-hd{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 16px;border-bottom:1px solid var(--bd);flex-shrink:0}
+.dr-hd-left{display:flex;align-items:center;gap:12px}
+.dr-ico{width:36px;height:36px;border-radius:50%;background:var(--s2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0}
+.dr-asset-nm{font-size:16px;font-weight:700;color:var(--t1)}
+.dr-prod-label{font-size:12px;color:var(--t3);margin-top:2px}
+.dr-close{width:30px;height:30px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--t3);transition:all .1s}
+.dr-close:hover{background:rgba(255,255,255,.09);color:var(--t1)}
+.dr-body{padding:20px 24px;flex:1}
+.dr-foot{padding:16px 24px;border-top:1px solid var(--bd);flex-shrink:0}
+.dr-section{margin-bottom:20px}
+.dr-sec-title{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--t4);margin-bottom:10px}
+.validator-selected{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:9px;background:var(--s2);border:1px solid var(--green-bd);margin-bottom:8px}
+.vs-icon{font-size:16px;width:32px;height:32px;border-radius:8px;background:var(--green-lt);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.vs-info{flex:1}
+.vs-nm{font-size:13px;font-weight:600;color:var(--t1)}
+.vs-badge{font-size:10.5px;color:var(--green);margin-top:2px}
+.vs-apy{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:var(--green);margin-left:auto;flex-shrink:0}
+.switch-btn{font-size:11.5px;color:var(--t3);transition:color .12s}
+.switch-btn:hover{color:var(--t2)}
+.validator-list{display:none;flex-direction:column;gap:5px;margin-bottom:12px}
+.validator-list.show{display:flex}
+.val-item{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:8px;background:var(--bg);border:1px solid var(--bd);cursor:pointer;transition:all .12s}
+.val-item:hover{border-color:var(--bd2)}
+.val-item.sel{border-color:var(--green-bd);background:var(--green-lt)}
+.vi-nm{font-size:12.5px;font-weight:600;color:var(--t1);flex:1}
+.vi-apy{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--t2)}
+.vi-check{color:var(--green);font-size:14px}
+.amount-field{background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:14px 16px;transition:border-color .12s}
+.amount-field:focus-within{border-color:var(--blue-bd)}
+.af-label{font-size:11px;color:var(--t4);margin-bottom:5px}
+.af-row{display:flex;align-items:center;gap:10px}
+.af-input{flex:1;background:none;border:none;outline:none;font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600;color:var(--t1)}
+.af-ticker{font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--t3);font-weight:500}
+.af-max{font-size:11px;font-weight:700;color:var(--blue);cursor:pointer;background:var(--blue-lt);border:1px solid var(--blue-bd);padding:3px 8px;border-radius:5px;transition:all .12s;white-space:nowrap;flex-shrink:0}
+.af-max:hover{background:var(--blue);color:#fff}
+.af-usd{font-size:11.5px;color:var(--t4);margin-top:5px;font-family:'JetBrains Mono',monospace}
+.estimate-block{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin-top:12px}
+.est-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.est-row:last-child{margin-bottom:0}
+.est-lbl{font-size:12px;color:var(--t3)}
+.est-val{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--t1)}
+.est-val.big{font-size:18px;color:var(--green)}
+.dr-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.dr-info-cell{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px 12px}
+.di-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--t5);margin-bottom:4px}
+.di-val{font-size:13px;font-weight:600;color:var(--t1)}
+.di-val.green{color:var(--green)}
+.dr-trust{font-size:11.5px;color:var(--t3);padding:10px 14px;background:var(--blue-lt);border:1px solid var(--blue-bd);border-radius:8px;margin-top:14px;line-height:1.55;display:flex;gap:7px;align-items:flex-start}
+.dr-submit{width:100%;padding:12px;background:var(--blue);color:#fff;border-radius:10px;font-size:14px;font-weight:600;transition:background .13s}
+.dr-submit:hover{background:var(--blue-d)}
+.dr-cancel{width:100%;padding:8px;color:var(--t4);font-size:12px;transition:color .12s;margin-top:6px;text-align:center;display:block}
+.dr-cancel:hover{color:var(--t2)}
+.vm-count{font-size:12px;color:var(--t4);margin-bottom:14px}
+.vault-card{background:var(--bg);border:1px solid var(--bd);border-radius:11px;overflow:hidden;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.vault-card:hover{border-color:var(--bd2)}
+.vault-card.selected{border-color:var(--purple-bd);background:rgba(155,126,248,.04)}
+.vc-summary{display:flex;align-items:center;gap:12px;padding:13px 16px}
+.vc-nm{font-size:13px;font-weight:600;color:var(--t1)}
+.vc-protocol{font-size:11px;color:var(--t4);margin-top:2px}
+.vc-stats{margin-left:auto;text-align:right}
+.vc-apy{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--purple);line-height:1}
+.vc-apy-lbl{font-size:10.5px;color:var(--t4);margin-top:2px}
+.vc-badges{display:flex;align-items:center;gap:6px;padding:0 16px 11px;flex-wrap:wrap}
+.vc-badge{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:4px}
+.vc-badge.a{background:var(--green-lt);color:var(--green);border:1px solid var(--green-bd)}
+.vc-badge.b{background:var(--amber-lt);color:var(--amber);border:1px solid var(--amber-bd)}
+.vc-badge.info{background:rgba(255,255,255,.04);color:var(--t3);border:1px solid var(--bd)}
+.vc-desc{font-size:11.5px;color:var(--t4);padding:0 16px 11px;line-height:1.5}
+.vc-deploy{display:none;padding:14px 16px;border-top:1px solid var(--bd);background:rgba(155,126,248,.04)}
+.vault-card.selected .vc-deploy{display:block}
+.vd-amount-field{background:var(--bg);border:1.5px solid var(--bd);border-radius:9px;padding:12px 14px;transition:border-color .12s;margin-bottom:10px}
+.vd-amount-field:focus-within{border-color:var(--purple-bd)}
+.vd-row{display:flex;align-items:center;gap:8px}
+.vd-input{flex:1;background:none;border:none;outline:none;font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:var(--t1)}
+.vd-ticker{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--t3)}
+.vd-max{font-size:11px;font-weight:700;color:var(--purple);cursor:pointer;background:var(--purple-lt);border:1px solid var(--purple-bd);padding:3px 7px;border-radius:5px;transition:all .12s}
+.vd-max:hover{background:var(--purple);color:#fff}
+.vd-est{font-size:11.5px;color:var(--t4);margin-bottom:10px;font-family:'JetBrains Mono',monospace}
+.vd-btn{width:100%;padding:10px;background:var(--purple);color:#fff;border-radius:8px;font-size:13px;font-weight:600;transition:opacity .13s}
+.vd-btn:hover{opacity:.88}
+.buy-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding:40px 24px;text-align:center}
+.bp-icon{font-size:48px;margin-bottom:20px;opacity:.6}
+.bp-title{font-size:17px;font-weight:700;color:var(--t1);margin-bottom:8px}
+.bp-note{font-size:13px;color:var(--t3);line-height:1.6;margin-bottom:24px}
+.bp-btn{padding:11px 24px;background:var(--green);color:var(--bg);border-radius:9px;font-size:13.5px;font-weight:700;transition:opacity .13s}
+.bp-btn:hover{opacity:.88}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sb">
+  <div class="sb-logo"><div class="sb-mark">B</div><span class="sb-nm">BitGo</span></div>
+  <div class="sb-ent"><div class="sb-ec">Enterprise</div><div class="sb-es">Acme Corp <span style="font-size:10px;color:var(--t5)">⌄</span></div></div>
+  <nav class="sb-nav">
+    <div class="ni"><span class="ni-ico">⊞</span>Dashboard</div>
+    <div class="ni"><span class="ni-ico">✓</span>Tasks<span class="ni-bdg">1</span></div>
+    <div class="ni"><span class="ni-ico">↕</span>Transactions</div>
+    <div class="ni"><span class="ni-ico">◎</span>Go Account</div>
+    <div class="ni"><span class="ni-ico">◻</span>Wallets</div>
+    <div class="ni-div"></div>
+    <div class="ni on"><span class="ni-ico">⊕</span>Earn<span style="margin-left:auto;font-size:10px;opacity:.4">›</span></div>
+    <div class="sb-sub"><div class="ni">Staking</div><div class="ni">DeFi Vaults</div><div class="ni">Lending</div></div>
+    <div class="ni"><span class="ni-ico">⇄</span>Trade</div>
+    <div class="ni"><span class="ni-ico">▤</span>Finance</div>
+    <div class="ni-div"></div>
+    <div class="sb-more">More</div>
+    <div class="ni"><span class="ni-ico">⊗</span>Go Network</div>
+  </nav>
+  <div class="sb-bot"><div class="ni-div"></div><div class="ni"><span class="ni-ico">⚙</span>Settings</div><div class="ni"><span class="ni-ico">?</span>Help</div></div>
+</aside>
+
+<div class="main">
+<header class="topbar">
+  <div class="tb-search"><span style="font-size:11px;opacity:.35">🔍</span><span class="tb-sl">Search</span><div class="tb-kbd"><kbd>⌘</kbd><kbd>K</kbd></div></div>
+  <div class="tb-r"><button class="btn-mv">Move Funds ▾</button><div class="tb-ico">🔔</div><div class="tb-ico" style="font-size:12px">👤</div></div>
+</header>
+
+<div class="scroll" id="main-scroll">
+
+  <!-- HERO -->
+  <div class="hero">
+    <button class="hero-toggle" onclick="toggleHero()"><span class="htdot" id="htdot"></span><span id="htlabel">Has earnings</span></button>
+    <div class="h-potential" id="h-potential">
+      <div class="hp-h">6 assets.<br><em>None of them earning.</em></div>
+      <div class="hp-sub-row">
+        <span class="hp-amount">That's <strong>$23,052 a year</strong> not collected.</span>
+        <button class="see-opps-btn" onclick="scrollToOpps()">See opportunities →</button>
+      </div>
+    </div>
+    <div class="h-performance" id="h-performance">
+      <div class="hpl">Currently earning</div>
+      <div class="hpfig"><span class="hpnum">$214</span><span class="hpunit">/mo</span></div>
+      <div class="hpmeta"><span class="hmv">+$1,840</span><span class="hmd">·</span><span>earned since January 2024</span></div>
+    </div>
+  </div>
+
+  <!-- TRUST -->
+  <div class="trust">
+    <div class="ti">🏛 Qualified Custodian</div>
+    <div class="ti">🔒 Assets never leave custody while earning</div>
+    <div class="ti">✓ Nothing moves without your authorized signers</div>
+    <div class="ti">◈ SOC 2 Type II</div>
+  </div>
+
+  <div class="body">
+
+    <!-- TOP MOVES — title row with escape hatch nav on the right -->
+    <div class="sec-hd">
+      <div class="sec-title">Your top moves</div>
+      <div class="esc-nav">
+        <button class="esc-nav-link" onclick="alert('→ Staking · Earn › Staking')">Staking ↗</button>
+        <button class="esc-nav-link" onclick="alert('→ DeFi Vaults · Earn › DeFi Vaults')">DeFi Vaults ↗</button>
+        <button class="esc-nav-link" onclick="alert('→ Lending · Earn › Lending')">Lending ↗</button>
+      </div>
+    </div>
+
+    <!-- Optimizer tabs + view toggle -->
+    <div class="tm-controls">
+      <div class="ctrl-grp" id="opt-ctrl">
+        <button class="ctrl-btn on" onclick="setOpt('return',this)">Highest return</button>
+        <button class="ctrl-btn" onclick="setOpt('steady',this)">Steady yield</button>
+        <button class="ctrl-btn" onclick="setOpt('flexible',this)">Stay flexible</button>
+      </div>
+      <div class="ctrl-grp">
+        <button class="ctrl-btn on" onclick="setView('details',this)">⊞ Details</button>
+        <button class="ctrl-btn" onclick="setView('projections',this)">↗ Projections</button>
+      </div>
+    </div>
+
+    <!-- Tab description — changes with selected optimizer -->
+    <div class="tab-desc" id="tab-desc"></div>
+
+    <div class="move-cards" id="cards-view"></div>
+    <div class="proj-panel" id="proj-panel">
+      <div class="proj-top">
+        <div class="proj-legend" id="proj-legend"></div>
+        <div class="ptc">
+          <button class="ptc-btn" onclick="setPM(6,this)">6M</button>
+          <button class="ptc-btn on" onclick="setPM(12,this)">1Y</button>
+          <button class="ptc-btn" onclick="setPM(24,this)">2Y</button>
+        </div>
+      </div>
+      <div class="proj-svg" id="proj-svg"><div class="proj-tt" id="proj-tt"></div></div>
+    </div>
+
+    <!-- OPPORTUNITIES -->
+    <div class="opps-section" id="opps-section">
+      <div class="sec-hd" style="margin-bottom:12px"><div class="sec-title">All opportunities</div></div>
+      <div class="opps-top">
+        <div class="opps-search-wrap">
+          <span style="font-size:12px;opacity:.35">🔍</span>
+          <input type="text" id="opps-search" placeholder="Search assets…" oninput="applyFilters()">
+        </div>
+        <div class="filter-wrap">
+          <button class="filter-btn" id="filter-btn" onclick="toggleFP(event)">
+            <span style="font-size:12px;opacity:.6">⚙</span> Filter
+            <span class="filter-badge" id="filter-badge" style="display:none">0</span>
+            <span class="filter-chev" id="filter-chev">▾</span>
+          </button>
+          <div class="filter-panel" id="filter-panel">
+            <div class="fp-sec">
+              <div class="fp-title">Portfolio</div>
+              <div class="fp-opts">
+                <button class="fp-opt on" data-f="portfolio" data-v="all" onclick="setFP(this)">All</button>
+                <button class="fp-opt" data-f="portfolio" data-v="held" onclick="setFP(this)">In my portfolio</button>
+                <button class="fp-opt" data-f="portfolio" data-v="notHeld" onclick="setFP(this)">Acquire</button>
+              </div>
+            </div>
+            <div class="fp-div"></div>
+            <div class="fp-sec">
+              <div class="fp-title">Product</div>
+              <div class="fp-opts">
+                <button class="fp-opt on" data-f="product" data-v="all" onclick="setFP(this)">All</button>
+                <button class="fp-opt" data-f="product" data-v="staking" onclick="setFP(this)">Staking</button>
+                <button class="fp-opt" data-f="product" data-v="vaults" onclick="setFP(this)">DeFi Vaults</button>
+                <button class="fp-opt" data-f="product" data-v="lending" onclick="setFP(this)">Lending</button>
+              </div>
+            </div>
+            <div class="fp-div"></div>
+            <div class="fp-sec">
+              <div class="fp-title">Liquidity</div>
+              <div class="fp-opts">
+                <button class="fp-opt on" data-f="liq" data-v="all" onclick="setFP(this)">Any</button>
+                <button class="fp-opt" data-f="liq" data-v="flex" onclick="setFP(this)">Flexible</button>
+                <button class="fp-opt" data-f="liq" data-v="fixed" onclick="setFP(this)">Fixed term</button>
+              </div>
+            </div>
+            <div class="fp-div"></div>
+            <button class="fp-clear" onclick="clearFilters()">Clear all</button>
+          </div>
+        </div>
+      </div>
+      <div class="matrix">
+        <div class="m-hd">
+          <div class="m-hd-cell">Asset</div>
+          <div class="m-hd-cell prod"><span class="hd-dot" style="background:var(--amber)"></span>Staking</div>
+          <div class="m-hd-cell prod"><span class="hd-dot" style="background:var(--purple)"></span>DeFi Vaults</div>
+          <div class="m-hd-cell prod"><span class="hd-dot" style="background:var(--orange)"></span>Lending</div>
+        </div>
+        <div id="matrix-body"></div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <div class="faq-heading">Frequently asked questions</div>
+      <div class="faq-list" id="faq-list"></div>
+    </div>
+
+    <div style="margin-top:24px;font-size:11px;color:var(--t5);line-height:1.65;padding-top:14px;border-top:1px solid var(--bd)">APY figures shown are the maximum rates currently available and are not guaranteed. Actual returns depend on the specific validator, vault, or lending term selected. All activations require multi-sig approval from your authorized signers.</div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- Drawer -->
+<div class="drawer-ov" id="drawer-ov" onclick="handleOverlayClick(event)">
+  <div class="drawer" id="drawer"></div>
+</div>
+
+<!-- APY tooltip -->
+<div class="apy-tt" id="apy-tt"></div>
+
+<script>
+/* ═══ DATA ═══ */
+const MOVE_COLORS=['#F5A623','#9B7EF8','#4DB8F5'];
+const EARN_MO=214;
+const PRICES={ETH:2000,BTC:62000,SOL:150,USDC:1,USDT:1,DOT:8,AVAX:35,MATIC:0.85,ATOM:8,ADA:0.45};
+const PROD_PAGE_LABEL={staking:'Staking',vaults:'DeFi Vaults',lending:'Lending'};
+
+const TAB_DESCS={
+  return:'The single best opportunity per product type, ranked by estimated annual dollar return on your current balances.',
+  steady:'Fixed-rate and predictable products that deliver consistent returns with minimal volatility.',
+  flexible:'Instant or short-notice exit options only — full liquidity without sacrificing meaningful yield.',
+};
+
+const FAQ_ITEMS=[
+  {
+    q:'Do my assets stay in BitGo\'s custody while earning?',
+    a:'Yes. All earn products — staking, DeFi Vaults, and lending — are structured so your assets remain within BitGo\'s Qualified Custodian framework throughout. Nothing is moved to an external wallet or protocol without your multi-sig authorization.'
+  },
+  {
+    q:'What is the approval process for an earn activation?',
+    a:'Every earn action follows your organization\'s existing multi-sig workflow. When you submit a staking, vault, or lending request, your authorized signers receive an approval request through the standard BitGo approval interface. Assets only move once the required number of signers have approved.'
+  },
+  {
+    q:'How do DeFi Vaults differ from Lending?',
+    a:'Lending offers a fixed rate locked at signing — you know exactly what you\'ll earn over the term. DeFi Vaults are variable-rate, meaning the APY fluctuates daily based on market demand. Vaults typically offer more flexible exit terms, while lending involves a fixed commitment period (usually 30 days).'
+  },
+  {
+    q:'What happens if I need to access my funds before a term ends?',
+    a:'It depends on the product. Flexible staking and most DeFi Vaults allow exit with notice periods ranging from instant to 24 hours. Fixed-term lending and long unbonding periods — such as DOT\'s 28-day unbond — cannot be exited early. Only commit funds you can keep locked for the full term.'
+  },
+  {
+    q:'How is the APY calculated, and is it guaranteed?',
+    a:'APY figures shown are trailing estimates based on recent network or protocol performance. They are not guaranteed — actual returns may vary based on the validator, vault utilization, or lending market conditions. Fixed-rate lending is the only product that locks in the stated rate for the duration of the term.'
+  },
+];
+
+const VALIDATORS={
+  eth:[
+    {id:'gv',nm:'BitGo GoValidators',apy:'4.2%',apyN:4.2,badge:'Recommended · 0 slashing events',default:true},
+    {id:'kiln',nm:'Kiln',apy:'4.0%',apyN:4.0,badge:''},
+    {id:'figment',nm:'Figment',apy:'3.9%',apyN:3.9,badge:''},
+  ],
+  sol:[
+    {id:'gv',nm:'BitGo GoValidators',apy:'6.8%',apyN:6.8,badge:'Recommended · 0 slashing events',default:true},
+    {id:'marinade',nm:'Marinade',apy:'6.5%',apyN:6.5,badge:''},
+  ],
+  dot:[{id:'gv',nm:'BitGo GoValidators',apy:'12.0%',apyN:12.0,badge:'Recommended',default:true}],
+  avax:[{id:'gv',nm:'BitGo GoValidators',apy:'7.5%',apyN:7.5,badge:'Recommended',default:true}],
+  matic:[{id:'gv',nm:'BitGo GoValidators',apy:'5.2%',apyN:5.2,badge:'Recommended',default:true}],
+  atom:[{id:'gv',nm:'BitGo GoValidators',apy:'13.5%',apyN:13.5,badge:'Recommended',default:true}],
+  ada:[{id:'gv',nm:'BitGo GoValidators',apy:'3.8%',apyN:3.8,badge:'Recommended',default:true}],
+};
+
+const VAULTS={
+  usdc:[
+    {id:'morpho-usdc',nm:'Morpho USDC',protocol:'Morpho',apy:'9.1%',apyN:9.1,risk:'B',tvl:'$245M',exit:'Instant exit',desc:'Variable-rate USDC lending on Morpho. Automatically allocates to highest-yield pools.'},
+    {id:'aave-usdc',nm:'Aave USDC',protocol:'Aave',apy:'7.4%',apyN:7.4,risk:'A',tvl:'$1.2B',exit:'Instant exit',desc:'Aave V3 USDC supply — the largest DeFi lending protocol by TVL.'},
+    {id:'compound-usdc',nm:'Compound USDC',protocol:'Compound',apy:'6.8%',apyN:6.8,risk:'A',tvl:'$890M',exit:'Instant exit',desc:'Compound V3 USDC — algorithmic, proven protocol with deep liquidity.'},
+  ],
+  btc:[
+    {id:'morpho-btc',nm:'BTC Yield Vault',protocol:'Morpho',apy:'4.2%',apyN:4.2,risk:'A',tvl:'$89M',exit:'24h notice',desc:'Wrapped BTC lending via Morpho. Earns from institutional BTC borrowing demand.'},
+    {id:'aave-wbtc',nm:'wBTC Aave Pool',protocol:'Aave',apy:'3.1%',apyN:3.1,risk:'A',tvl:'$145M',exit:'Instant exit',desc:'Aave wBTC supply — maximum liquidity and protocol maturity.'},
+  ],
+  usdt:[
+    {id:'morpho-usdt',nm:'USDT Stable Vault',protocol:'Morpho',apy:'6.75%',apyN:6.75,risk:'A',tvl:'$340M',exit:'Instant exit',desc:'USDT lending via Morpho — curated, automated rate optimization.'},
+    {id:'aave-usdt',nm:'USDT Aave Pool',protocol:'Aave',apy:'5.2%',apyN:5.2,risk:'A',tvl:'$560M',exit:'Instant exit',desc:'Aave USDT supply — largest USDT DeFi pool.'},
+  ],
+};
+
+const LENDING={
+  usdc:{apy:'5.0%',apyN:5.0,desc:'USDC institutional lending. Fixed rate locked at signing.'},
+  btc: {apy:'5.5%',apyN:5.5,desc:'Bitcoin institutional lending. BTC rates at 6-month highs.'},
+  sol: {apy:'4.0%',apyN:4.0,desc:'Solana institutional lending. Fixed rate.'},
+  usdt:{apy:'4.8%',apyN:4.8,desc:'USDT institutional lending. Fixed rate locked at signing.'},
+  dot: {apy:'4.0%',apyN:4.0,desc:'DOT institutional lending. Fixed rate.'},
+};
+
+const MOVES={
+  return:[
+    {sym:'₿',nm:'Bitcoin',  qty:'2.4 BTC',    prod:'lending',prodL:'Lending',  apy:'5.5%',apyN:5.5,mo:675,earn:'$8,094/yr',risk:'con',riskL:'Conservative',liq:'30-day term',  liqFlex:false,assetId:'btc'},
+    {sym:'$',nm:'USD Coin', qty:'50,000 USDC', prod:'vaults', prodL:'DeFi Vault',apy:'9.1%',apyN:9.1,mo:379,earn:'$4,550/yr',risk:'mod',riskL:'Moderate',   liq:'Instant exit',liqFlex:true, assetId:'usdc'},
+    {sym:'◎',nm:'Solana',  qty:'320 SOL',     prod:'staking',prodL:'Staking',  apy:'6.8%',apyN:6.8,mo:290,earn:'$3,482/yr',risk:'con',riskL:'Conservative',liq:'7-day unbond',liqFlex:false,assetId:'sol'},
+  ],
+  steady:[
+    {sym:'₿',nm:'Bitcoin',  qty:'2.4 BTC',    prod:'lending',prodL:'Lending',  apy:'5.5%',apyN:5.5,mo:675,earn:'$8,094/yr',risk:'con',riskL:'Conservative',liq:'30-day term',  liqFlex:false,assetId:'btc'},
+    {sym:'◎',nm:'Solana',  qty:'320 SOL',     prod:'staking',prodL:'Staking',  apy:'6.8%',apyN:6.8,mo:290,earn:'$3,482/yr',risk:'con',riskL:'Conservative',liq:'7-day unbond',liqFlex:false,assetId:'sol'},
+    {sym:'$',nm:'USD Coin', qty:'50,000 USDC', prod:'lending',prodL:'Lending',  apy:'5.0%',apyN:5.0,mo:208,earn:'$2,500/yr',risk:'con',riskL:'Conservative',liq:'30-day term',  liqFlex:false,assetId:'usdc'},
+  ],
+  flexible:[
+    {sym:'$',nm:'USD Coin', qty:'50,000 USDC', prod:'vaults', prodL:'DeFi Vault',apy:'9.1%',apyN:9.1,mo:379,earn:'$4,550/yr',risk:'mod',riskL:'Moderate',liq:'Instant exit',liqFlex:true, assetId:'usdc'},
+    {sym:'₿',nm:'Bitcoin',  qty:'2.4 BTC',    prod:'vaults', prodL:'DeFi Vault',apy:'4.2%',apyN:4.2,mo:284,earn:'$3,402/yr',risk:'mod',riskL:'Moderate',liq:'24h notice',  liqFlex:true, assetId:'btc'},
+    {sym:'T',nm:'Tether',   qty:'10,000 USDT', prod:'vaults', prodL:'DeFi Vault',apy:'6.75%',apyN:6.75,mo:169,earn:'$2,025/yr',risk:'mod',riskL:'Moderate',liq:'Instant exit',liqFlex:true,assetId:'usdt'},
+  ],
+};
+
+const TABLE_ASSETS=[
+  {held:true, id:'eth', sym:'Ξ',nm:'Ethereum', ticker:'ETH', balance:'18.5 ETH',
+   staking:{apy:'4.2%',lockup:'Flexible',liqFlex:true,status:'earning',
+     tt:['Up to 4.2% APY','GoValidators · Flexible lockup','Slashing risk: minimal — 0 events all-time']},
+   vaults:null,lending:null},
+  {held:true, id:'usdc',sym:'$',nm:'USD Coin', ticker:'USDC',balance:'50,000 USDC',
+   staking:null,
+   vaults: {apy:'9.1%',lockup:'Instant exit',liqFlex:true,
+     tt:['Up to 9.1% APY','Best rate across 3 available vaults','Variable · actual return depends on vault selected']},
+   lending:{apy:'5.0%',lockup:'30-day term',liqFlex:false,
+     tt:['5.0% fixed APY','Rate locked at signing','30-day term commitment']}},
+  {held:true, id:'btc', sym:'₿',nm:'Bitcoin',  ticker:'BTC', balance:'2.4 BTC',
+   staking:null,
+   vaults: {apy:'4.2%',lockup:'24h notice',liqFlex:true,
+     tt:['Up to 4.2% APY','2 vaults available','Variable · 24h exit notice']},
+   lending:{apy:'5.5%',lockup:'30-day term',liqFlex:false,
+     tt:['5.5% fixed APY','BTC rates at 6-month highs','30-day term commitment']}},
+  {held:true, id:'sol', sym:'◎',nm:'Solana',   ticker:'SOL', balance:'320 SOL',
+   staking:{apy:'6.8%',lockup:'7-day unbond',liqFlex:false,
+     tt:['Up to 6.8% APY','GoValidators · 7-day unbond','Slashing risk: minimal']},
+   vaults:null,
+   lending:{apy:'4.0%',lockup:'30-day term',liqFlex:false,
+     tt:['4.0% fixed APY','Rate locked at signing','30-day term commitment']}},
+  {held:true, id:'usdt',sym:'T',nm:'Tether',   ticker:'USDT',balance:'10,000 USDT',
+   staking:null,
+   vaults: {apy:'6.75%',lockup:'Instant exit',liqFlex:true,
+     tt:['Up to 6.75% APY','2 vaults available','Variable · instant exit']},
+   lending:{apy:'4.8%',lockup:'30-day term',liqFlex:false,
+     tt:['4.8% fixed APY','Rate locked at signing','30-day term commitment']}},
+  {held:true, id:'dot', sym:'◆',nm:'Polkadot', ticker:'DOT', balance:'800 DOT',
+   staking:{apy:'12.0%',lockup:'28-day unbond',liqFlex:false,
+     tt:['Up to 12.0% APY','GoValidators · 28-day unbond','Slashing risk: minimal']},
+   vaults:null,
+   lending:{apy:'4.0%',lockup:'30-day term',liqFlex:false,
+     tt:['4.0% fixed APY','Rate locked at signing','30-day term commitment']}},
+  {held:false,id:'avax',sym:'⬡',nm:'Avalanche',ticker:'AVAX',
+   staking:{apy:'7.5%',lockup:'14-day unbond',liqFlex:false},vaults:null,lending:null},
+  {held:false,id:'matic',sym:'⬟',nm:'Polygon',ticker:'MATIC',
+   staking:{apy:'5.2%',lockup:'Flexible',liqFlex:true},vaults:null,lending:null},
+  {held:false,id:'atom',sym:'⊕',nm:'Cosmos',ticker:'ATOM',
+   staking:{apy:'13.5%',lockup:'21-day unbond',liqFlex:false},vaults:null,lending:null},
+  {held:false,id:'ada',sym:'♦',nm:'Cardano',ticker:'ADA',
+   staking:{apy:'3.8%',lockup:'Flexible',liqFlex:true},vaults:null,lending:null},
+];
+
+/* ═══ STATE ═══ */
+let heroState='performance',currentOpt='return',currentView='details';
+let projMonths=12,filterPanelOpen=false;
+let currentValidator=null,currentStakingAsset=null,currentLendingAsset=null;
+const filters={portfolio:'all',product:'all',liq:'all'};
+
+/* ═══ HERO ═══ */
+function toggleHero(){
+  heroState=heroState==='performance'?'potential':'performance';
+  const p=heroState==='performance';
+  document.getElementById('h-performance').style.display=p?'block':'none';
+  document.getElementById('h-potential').style.display=p?'none':'block';
+  document.getElementById('htlabel').textContent=p?'Has earnings':'No earnings';
+  document.getElementById('htdot').style.background=p?'var(--green)':'var(--t4)';
+}
+function scrollToOpps(){
+  const target=document.getElementById('opps-section');
+  const scroller=document.getElementById('main-scroll');
+  if(!target||!scroller)return;
+  const offset=target.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;
+  scroller.scrollTo({top:offset-24,behavior:'smooth'});
+}
+
+/* ═══ TOP MOVES ═══ */
+function setOpt(opt,btn){
+  currentOpt=opt;
+  document.querySelectorAll('#opt-ctrl .ctrl-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  // Fade tab description
+  const desc=document.getElementById('tab-desc');
+  desc.style.opacity='0';
+  setTimeout(()=>{desc.textContent=TAB_DESCS[opt];desc.style.opacity='1';},150);
+  renderCards();
+  if(currentView==='projections')buildProjChart();
+}
+
+function setView(v,btn){
+  currentView=v;
+  document.querySelectorAll('.ctrl-grp:nth-child(2) .ctrl-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('cards-view').style.display=v==='details'?'grid':'none';
+  const pp=document.getElementById('proj-panel');
+  if(v==='projections'){pp.classList.add('show');buildProjChart();}else pp.classList.remove('show');
+}
+
+function renderCards(){
+  const moves=MOVES[currentOpt];
+  document.getElementById('cards-view').innerHTML=moves.map((m,i)=>{
+    const c=MOVE_COLORS[i];
+    const isVault=m.prod==='vaults';
+    const primaryLabel=isVault?'See Available Vaults':{staking:'Stake',lending:'Lend'}[m.prod];
+    const secondaryLabel=isVault?'Explore Vault Marketplace':`Explore ${PROD_PAGE_LABEL[m.prod]}`;
+    return `<div class="move-card">
+      <div class="mc-accent" style="background:${c}"></div>
+      <div class="mc-body">
+        <div class="mc-top">
+          <div class="mc-id"><div class="mc-ico">${m.sym}</div><div><div class="mc-nm">${m.nm}</div><div class="mc-qty">${m.qty}</div></div></div>
+          <span class="mc-ptag ${m.prod}">${m.prodL}</span>
+        </div>
+        <div class="mc-returns">
+          <div class="mc-annual" style="color:${c}">${m.earn}</div>
+          <div class="mc-apy-txt"><strong>${m.apy}</strong> APY · est. annual</div>
+        </div>
+        <div class="mc-meta">
+          <span class="rpill ${m.risk}">${m.riskL} risk</span>
+          <span class="lpill"><span class="ldot" style="background:${m.liqFlex?'var(--green)':'var(--orange)'}"></span>${m.liq}</span>
+        </div>
+        <button class="mc-cta" onclick="handleCardAction('${m.prod}','${m.assetId}')" style="background:${c}">${primaryLabel} →</button>
+        <button class="mc-alt" onclick="alert('→ ${isVault?'Vault Marketplace · Earn › DeFi Vaults':PROD_PAGE_LABEL[m.prod]+' homepage · Earn › '+PROD_PAGE_LABEL[m.prod]}')">${secondaryLabel} →</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function handleCardAction(prod,assetId){
+  if(prod==='staking')openStakingDrawer(assetId);
+  else if(prod==='vaults')openVaultMarketplace(assetId);
+  else openLendingDrawer(assetId);
+}
+
+/* ═══ CHART ═══ */
+const fmtN=v=>'$'+Math.round(v).toLocaleString();
+const fmtK=v=>v>=1000?'$'+(v/1000).toFixed(0)+'K':'$'+Math.round(v);
+function buildProjChart(){
+  const moves=MOVES[currentOpt];
+  const wrap=document.getElementById('proj-svg');
+  const W=wrap.clientWidth||680,H=176,pad={t:10,r:88,b:34,l:52};
+  const pw=W-pad.l-pad.r,ph=H-pad.t-pad.b,M=projMonths;
+  const maxY=Math.max(...moves.map(m=>m.mo),EARN_MO)*M*1.15;
+  const xp=t=>pad.l+(t/M)*pw,yp=v=>pad.t+ph-Math.min(v/maxY,1.06)*ph;
+  const pts=Array.from({length:M+1},(_,t)=>t);
+  const lp=mo=>`M ${pts.map(t=>`${xp(t).toFixed(1)},${yp(mo*t).toFixed(1)}`).join(' L ')}`;
+  const ticks=Array.from({length:5},(_,i)=>({v:i/4*maxY,y:yp(i/4*maxY)}));
+  const step=M<=6?2:M<=12?3:6;
+  const xl=[];for(let t=0;t<=M;t+=step)xl.push({t,l:t===0?'Now':`${t}M`});
+  if(xl[xl.length-1].t<M)xl.push({t:M,l:`${M}M`});
+  let svg=`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
+  svg+=ticks.filter(t=>t.v>0).map(t=>`<line x1="${pad.l}" y1="${t.y.toFixed(1)}" x2="${pad.l+pw}" y2="${t.y.toFixed(1)}" stroke="#1E2840" stroke-width="1"/><text x="${pad.l-7}" y="${(t.y+4).toFixed(1)}" text-anchor="end" fill="#344D68" font-size="10" font-family="JetBrains Mono,monospace">${fmtK(t.v)}</text>`).join('');
+  svg+=`<path d="${lp(EARN_MO)}" stroke="#344D68" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>`;
+  moves.forEach((m,i)=>{
+    const c=MOVE_COLORS[i],ey=yp(m.mo*M);
+    svg+=`<path d="${lp(m.mo)}" stroke="${c}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+    svg+=`<circle cx="${xp(M).toFixed(1)}" cy="${ey.toFixed(1)}" r="4" fill="${c}" stroke="#10141F" stroke-width="2"/>`;
+    svg+=`<text x="${(xp(M)+9).toFixed(1)}" y="${(ey+4).toFixed(1)}" fill="${c}" font-size="11.5" font-weight="600" font-family="JetBrains Mono,monospace">${fmtN(m.mo*M)}</text>`;
+  });
+  const cey=yp(EARN_MO*M);
+  if(Math.min(...moves.map(m=>Math.abs(yp(m.mo*M)-cey)))>14){
+    svg+=`<circle cx="${xp(M).toFixed(1)}" cy="${cey.toFixed(1)}" r="3" fill="#344D68" stroke="#10141F" stroke-width="1.5"/>`;
+    svg+=`<text x="${(xp(M)+9).toFixed(1)}" y="${(cey+4).toFixed(1)}" fill="#344D68" font-size="10.5" font-family="JetBrains Mono,monospace">${fmtN(EARN_MO*M)}</text>`;
+  }
+  svg+=xl.map(l=>`<text x="${xp(l.t).toFixed(1)}" y="${pad.t+ph+13}" text-anchor="middle" fill="#344D68" font-size="10.5" font-family="Inter,sans-serif">${l.l}</text>`).join('');
+  svg+=`<rect id="phr" x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="transparent" style="cursor:crosshair"/><line id="pvl" x1="0" y1="${pad.t}" x2="0" y2="${pad.t+ph}" stroke="white" stroke-opacity="0.07" stroke-width="1" display="none"/>`;
+  svg+='</svg>';
+  const tt=document.getElementById('proj-tt');
+  wrap.innerHTML=svg;wrap.appendChild(tt);
+  document.getElementById('proj-legend').innerHTML=
+    moves.map((m,i)=>`<div class="pl-i"><div class="pl-line" style="background:${MOVE_COLORS[i]}"></div><span class="pl-lbl">${m.nm} ${m.prodL}</span><span class="pl-val">${fmtN(m.mo*M)}/yr</span></div>`).join('')+
+    `<div class="pl-i"><div class="pl-line" style="border-top:1.5px dashed #344D68;height:0;background:none"></div><span class="pl-lbl">Currently earning</span><span class="pl-val">${fmtN(EARN_MO*M)}/yr</span></div>`;
+  const svgEl=wrap.querySelector('svg'),hR=wrap.querySelector('#phr'),hVl=wrap.querySelector('#pvl');
+  hR.addEventListener('mousemove',e=>{
+    const br=svgEl.getBoundingClientRect();
+    const t=Math.max(0,Math.min(Math.round((e.clientX-br.left-pad.l)/pw*M),M));
+    hVl.setAttribute('x1',xp(t).toFixed(1));hVl.setAttribute('x2',xp(t).toFixed(1));hVl.removeAttribute('display');
+    const lx=e.clientX-br.left+12,ly=e.clientY-br.top-72;
+    tt.style.left=(lx+195>br.width?lx-210:lx)+'px';tt.style.top=Math.max(4,ly)+'px';tt.style.display='block';
+    let h=`<div class="tt-mo">${t===0?'Today':`Month ${t}`}</div>`;
+    moves.forEach((m,i)=>{h+=`<div class="tt-row"><span class="tt-dot" style="background:${MOVE_COLORS[i]}"></span><span class="tt-lbl">${m.nm} ${m.prodL}</span><span class="tt-val">${fmtN(m.mo*t)}</span></div>`;});
+    h+=`<div class="tt-row"><span class="tt-dot" style="background:#344D68"></span><span class="tt-lbl">Currently earning</span><span class="tt-val" style="color:var(--t3)">${fmtN(EARN_MO*t)}</span></div>`;
+    tt.innerHTML=h;
+  });
+  hR.addEventListener('mouseleave',()=>{hVl.setAttribute('display','none');tt.style.display='none';});
+}
+function setPM(m,btn){projMonths=m;document.querySelectorAll('.ptc-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');buildProjChart();}
+
+/* ═══ MATRIX TABLE ═══ */
+function renderMatrix(){
+  document.getElementById('matrix-body').innerHTML=TABLE_ASSETS.map(a=>{
+    const hasStak=!!a.staking,hasVault=!!a.vaults,hasLend=!!a.lending;
+    const hasFlex=['staking','vaults','lending'].some(k=>a[k]?.liqFlex);
+    const hasFixed=['staking','vaults','lending'].some(k=>a[k]&&!a[k].liqFlex);
+
+    // Asset column
+    const assetCol=a.held
+      ?`<div class="m-asset">
+          <div class="ma-row"><div class="ma-ico">${a.sym}</div><span class="ma-nm">${a.nm}</span></div>
+          <div class="ma-ticker">${a.ticker}</div>
+          <div class="ma-balance">${a.balance}</div>
+        </div>`
+      // Non-held: buy button hidden, appears on hover via .has-buy CSS
+      :`<div class="m-asset has-buy">
+          <div class="ma-row"><div class="ma-ico" style="opacity:.5">${a.sym}</div><span class="ma-nm" style="color:var(--t2)">${a.nm}</span></div>
+          <div class="ma-ticker">${a.ticker}</div>
+          <button class="asset-buy-btn" onclick="openBuyDrawer('${a.id}')">Buy ${a.ticker}</button>
+        </div>`;
+
+    const makeCell=(prod,prodKey)=>{
+      if(!prod)return`<div class="m-cell"><div class="cell-empty">—</div></div>`;
+      const liqColor=prod.liqFlex?'var(--green)':'var(--orange)';
+      const isEarning=prod.status==='earning';
+
+      // Non-held: informational only — no hover, no action
+      if(!a.held){
+        return`<div class="m-cell info-only">
+          <div class="cell-apy plain">${prod.apy}</div>
+          <div class="cell-lockup"><span class="cl-dot" style="background:${liqColor}"></span>${prod.lockup}</div>
+        </div>`;
+      }
+
+      const primaryFn=prodKey==='staking'?`openStakingDrawer('${a.id}')`:prodKey==='vaults'?`openVaultMarketplace('${a.id}')`:prodKey==='lending'?`openLendingDrawer('${a.id}')`:''
+      const primaryLabel={staking:'Stake',vaults:'Explore',lending:'Lend'}[prodKey];
+      const primaryCls={staking:'stake',vaults:'explore',lending:'lend'}[prodKey];
+      const apyEl=`<div class="cell-apy" onmouseenter="showApyTT(event,${JSON.stringify(prod.tt||[prod.apy])})" onmousemove="posApyTT(event)" onmouseleave="hideApyTT()">${prod.apy}</div>`;
+      const lockupEl=`<div class="cell-lockup"><span class="cl-dot" style="background:${liqColor}"></span>${prod.lockup}</div>`;
+
+      if(isEarning){
+        return`<div class="m-cell interactive" onclick="${primaryFn}">
+          ${apyEl}${lockupEl}
+          <div class="cell-earn-badge"><span class="ceb-dot"></span>Earning</div>
+          <div class="cell-dual">
+            <button class="cell-action ${primaryCls}" onclick="event.stopPropagation();${primaryFn}">${primaryLabel}</button>
+            <button class="cell-manage" onclick="event.stopPropagation();alert('→ Staking dashboard\n\nEarn › Staking (new page)')">Manage ↗</button>
+          </div>
+        </div>`;
+      }
+      return`<div class="m-cell interactive" onclick="${primaryFn}">
+        ${apyEl}${lockupEl}
+        <button class="cell-action ${primaryCls}" onclick="event.stopPropagation();${primaryFn}">${primaryLabel}</button>
+      </div>`;
+    };
+
+    return`<div class="m-row"
+      data-held="${a.held}" data-nm="${a.nm.toLowerCase()}" data-ticker="${a.ticker.toLowerCase()}"
+      data-staking="${hasStak}" data-vaults="${hasVault}" data-lending="${hasLend}"
+      data-flex="${hasFlex}" data-fixed="${hasFixed}">
+      ${assetCol}
+      ${makeCell(a.staking,'staking')}
+      ${makeCell(a.vaults,'vaults')}
+      ${makeCell(a.lending,'lending')}
+    </div>`;
+  }).join('');
+}
+
+/* ═══ FAQ ═══ */
+function renderFAQ(){
+  document.getElementById('faq-list').innerHTML=FAQ_ITEMS.map((item,i)=>`
+    <div class="faq-item" id="faq-${i}">
+      <button class="faq-q" onclick="toggleFAQ(${i})">
+        <span>${item.q}</span>
+        <span class="faq-chev">▾</span>
+      </button>
+      <div class="faq-a">${item.a}</div>
+    </div>`).join('');
+}
+
+function toggleFAQ(idx){
+  const item=document.getElementById('faq-'+idx);
+  const isOpen=item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  // Open if was closed
+  if(!isOpen)item.classList.add('open');
+}
+
+/* ═══ APY TOOLTIP ═══ */
+function showApyTT(e,lines){
+  const tt=document.getElementById('apy-tt');
+  tt.innerHTML=`<div class="att-head">${lines[0]}</div>`+lines.slice(1).map(l=>`<div class="att-line">${l}</div>`).join('');
+  tt.style.display='block';posApyTT(e);
+}
+function posApyTT(e){
+  const tt=document.getElementById('apy-tt');
+  const x=e.clientX+14,y=e.clientY-10;
+  tt.style.left=(x+250>window.innerWidth?e.clientX-260:x)+'px';
+  tt.style.top=(y+100>window.innerHeight?e.clientY-110:y)+'px';
+}
+function hideApyTT(){document.getElementById('apy-tt').style.display='none';}
+
+/* ═══ FILTERS ═══ */
+function toggleFP(e){
+  e.stopPropagation();filterPanelOpen=!filterPanelOpen;
+  document.getElementById('filter-panel').classList.toggle('open',filterPanelOpen);
+  document.getElementById('filter-chev').classList.toggle('open',filterPanelOpen);
+}
+function setFP(btn){
+  const f=btn.dataset.f,v=btn.dataset.v;filters[f]=v;
+  document.querySelectorAll(`[data-f="${f}"]`).forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');updateFilterBadge();applyFilters();
+}
+function clearFilters(){
+  ['portfolio','product','liq'].forEach(f=>{
+    filters[f]='all';
+    document.querySelectorAll(`[data-f="${f}"]`).forEach(b=>b.classList.remove('on'));
+    document.querySelector(`[data-f="${f}"][data-v="all"]`).classList.add('on');
+  });
+  document.getElementById('opps-search').value='';
+  updateFilterBadge();applyFilters();
+}
+function updateFilterBadge(){
+  const n=Object.values(filters).filter(v=>v!=='all').length;
+  const badge=document.getElementById('filter-badge');
+  badge.textContent=n;badge.style.display=n?'inline':'none';
+  document.getElementById('filter-btn').classList.toggle('active',n>0);
+}
+function applyFilters(){
+  const q=(document.getElementById('opps-search').value||'').toLowerCase();
+  document.querySelectorAll('.m-row').forEach(row=>{
+    let show=true;
+    if(q&&!row.dataset.nm.includes(q)&&!row.dataset.ticker.includes(q))show=false;
+    if(filters.portfolio==='held'&&row.dataset.held!=='true')show=false;
+    if(filters.portfolio==='notHeld'&&row.dataset.held==='true')show=false;
+    if(filters.product==='staking'&&row.dataset.staking!=='true')show=false;
+    if(filters.product==='vaults'&&row.dataset.vaults!=='true')show=false;
+    if(filters.product==='lending'&&row.dataset.lending!=='true')show=false;
+    if(filters.liq==='flex'&&row.dataset.flex!=='true')show=false;
+    if(filters.liq==='fixed'&&row.dataset.fixed!=='true')show=false;
+    row.classList.toggle('hidden',!show);
+  });
+}
+
+/* ═══ DRAWERS ═══ */
+function openDrawer(wide=false){
+  document.getElementById('drawer').classList.toggle('wide',wide);
+  document.getElementById('drawer-ov').classList.add('open');
+}
+function closeDrawer(){document.getElementById('drawer-ov').classList.remove('open');}
+function handleOverlayClick(e){if(e.target===document.getElementById('drawer-ov'))closeDrawer();}
+
+function openStakingDrawer(assetId){
+  const asset=TABLE_ASSETS.find(a=>a.id===assetId);if(!asset)return;
+  currentStakingAsset=asset;
+  const validators=VALIDATORS[assetId]||[];
+  currentValidator=validators.find(v=>v.default)||validators[0];
+  const hasSwitch=validators.length>1;
+  document.getElementById('drawer').innerHTML=`
+    <div class="dr-hd">
+      <div class="dr-hd-left"><div class="dr-ico">${asset.sym}</div><div><div class="dr-asset-nm">${asset.nm}</div><div class="dr-prod-label">Staking</div></div></div>
+      <button class="dr-close" onclick="closeDrawer()">×</button>
+    </div>
+    <div class="dr-body">
+      <div class="dr-section">
+        <div class="dr-sec-title">Validator</div>
+        <div class="validator-selected">
+          <div class="vs-icon">🏛</div>
+          <div class="vs-info"><div class="vs-nm" id="vs-nm">${currentValidator.nm}</div><div class="vs-badge" id="vs-badge">${currentValidator.badge}</div></div>
+          <div class="vs-apy" id="vs-apy">${currentValidator.apy}</div>
+          ${hasSwitch?`<button class="switch-btn" onclick="toggleValList()">Switch</button>`:''}
+        </div>
+        ${hasSwitch?`<div class="validator-list" id="val-list">
+          ${validators.map(v=>`<div class="val-item${v.id===currentValidator.id?' sel':''}" onclick="selectValidator('${assetId}','${v.id}')">
+            <div class="vi-nm">${v.nm}${v.badge?`<div style="font-size:10px;color:var(--t4);margin-top:1px">${v.badge}</div>`:''}</div>
+            <div class="vi-apy">${v.apy}</div>
+            ${v.id===currentValidator.id?'<span class="vi-check">✓</span>':''}
+          </div>`).join('')}
+        </div>`:''}
+      </div>
+      <div class="dr-section">
+        <div class="dr-sec-title">Amount</div>
+        <div class="amount-field">
+          <div class="af-label">Enter amount to stake</div>
+          <div class="af-row">
+            <input class="af-input" id="stk-amt" type="number" placeholder="0" min="0" step="any" oninput="updateStkEst()">
+            <span class="af-ticker">${asset.ticker}</span>
+            ${asset.balance?`<button class="af-max" onclick="fillMax('stk-amt','${asset.balance}','${asset.ticker}');updateStkEst()">Max</button>`:''}
+          </div>
+          <div class="af-usd" id="stk-usd">≈ $0</div>
+        </div>
+        <div class="estimate-block">
+          <div class="est-row"><span class="est-lbl">Annual return</span><span class="est-val big" id="stk-annual">$0/yr</span></div>
+          <div class="est-row"><span class="est-lbl">Monthly</span><span class="est-val" id="stk-monthly">$0/mo</span></div>
+          <div class="est-row"><span class="est-lbl">APY</span><span class="est-val" id="stk-apy">${currentValidator.apy}</span></div>
+        </div>
+      </div>
+      <div class="dr-info-grid">
+        <div class="dr-info-cell"><div class="di-lbl">Lockup</div><div class="di-val">${asset.staking?.lockup||'Flexible'}</div></div>
+        <div class="dr-info-cell"><div class="di-lbl">Rate</div><div class="di-val">Variable</div></div>
+        <div class="dr-info-cell"><div class="di-lbl">Commission</div><div class="di-val">BitGo</div></div>
+        <div class="dr-info-cell"><div class="di-lbl">Slashing events</div><div class="di-val green">0 all-time</div></div>
+      </div>
+      <div class="dr-trust">🔒 Nothing moves without your team's multi-sig approval.</div>
+    </div>
+    <div class="dr-foot">
+      <button class="dr-submit">Submit for approval →</button>
+      <button class="dr-cancel" onclick="closeDrawer()">Cancel</button>
+    </div>`;
+  openDrawer(false);
+}
+function toggleValList(){document.getElementById('val-list')?.classList.toggle('show');}
+function selectValidator(assetId,valId){
+  const vals=VALIDATORS[assetId]||[];
+  currentValidator=vals.find(v=>v.id===valId)||vals[0];
+  document.getElementById('vs-nm').textContent=currentValidator.nm;
+  document.getElementById('vs-badge').textContent=currentValidator.badge;
+  document.getElementById('vs-apy').textContent=currentValidator.apy;
+  document.getElementById('stk-apy').textContent=currentValidator.apy;
+  document.querySelectorAll('.val-item').forEach(el=>el.classList.toggle('sel',el.getAttribute('onclick')?.includes(`'${valId}'`)));
+  document.getElementById('val-list')?.classList.remove('show');
+  updateStkEst();
+}
+function updateStkEst(){
+  const asset=currentStakingAsset;if(!asset)return;
+  const amt=parseFloat(document.getElementById('stk-amt')?.value)||0;
+  const usd=amt*(PRICES[asset.ticker]||1);
+  const annual=usd*((currentValidator?.apyN||0)/100);
+  document.getElementById('stk-usd').textContent='≈ $'+usd.toLocaleString(undefined,{maximumFractionDigits:0});
+  document.getElementById('stk-annual').textContent='$'+Math.round(annual).toLocaleString()+'/yr';
+  document.getElementById('stk-monthly').textContent='$'+Math.round(annual/12).toLocaleString()+'/mo';
+}
+
+function openVaultMarketplace(assetId){
+  const asset=TABLE_ASSETS.find(a=>a.id===assetId);if(!asset)return;
+  const vaults=VAULTS[assetId]||[];
+  document.getElementById('drawer').innerHTML=`
+    <div class="dr-hd">
+      <div class="dr-hd-left"><div class="dr-ico">${asset.sym}</div><div><div class="dr-asset-nm">${asset.nm}</div><div class="dr-prod-label">DeFi Vaults · ${vaults.length} available</div></div></div>
+      <button class="dr-close" onclick="closeDrawer()">×</button>
+    </div>
+    <div class="dr-body">
+      <div class="vm-count">Select a vault to deploy into. APY is variable and updated daily.</div>
+      ${vaults.map(v=>`
+      <div class="vault-card" id="vc-${v.id}" onclick="selectVault('${v.id}')">
+        <div class="vc-summary"><div><div class="vc-nm">${v.nm}</div><div class="vc-protocol">${v.protocol}</div></div><div class="vc-stats"><div class="vc-apy">${v.apy}</div><div class="vc-apy-lbl">APY</div></div></div>
+        <div class="vc-badges"><span class="vc-badge ${v.risk.toLowerCase()}">${v.risk} rated</span><span class="vc-badge info">TVL ${v.tvl}</span><span class="vc-badge info">${v.exit}</span></div>
+        <div class="vc-desc">${v.desc}</div>
+        <div class="vc-deploy">
+          <div class="vd-amount-field">
+            <div class="vd-row">
+              <input class="vd-input" id="vd-${v.id}" type="number" placeholder="0" oninput="updateVaultEst('${v.id}','${asset.ticker}',${v.apyN})">
+              <span class="vd-ticker">${asset.ticker}</span>
+              ${asset.balance?`<button class="vd-max" onclick="event.stopPropagation();fillMax('vd-${v.id}','${asset.balance}','${asset.ticker}');updateVaultEst('${v.id}','${asset.ticker}',${v.apyN})">Max</button>`:''}
+            </div>
+          </div>
+          <div class="vd-est" id="vest-${v.id}">Enter amount to see estimated return</div>
+          <button class="vd-btn" onclick="event.stopPropagation();alert('→ Submitted for approval')">Deploy into ${v.nm} →</button>
+        </div>
+      </div>`).join('')}
+      <div class="dr-trust" style="margin-top:16px">🔒 Nothing moves without your team's multi-sig approval.</div>
+    </div>`;
+  openDrawer(true);
+}
+function selectVault(id){
+  document.querySelectorAll('.vault-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('vc-'+id)?.classList.add('selected');
+}
+function updateVaultEst(id,ticker,apyN){
+  const amt=parseFloat(document.getElementById('vd-'+id)?.value)||0;
+  const annual=amt*(PRICES[ticker]||1)*(apyN/100);
+  const el=document.getElementById('vest-'+id);
+  if(el)el.textContent=amt>0?`Estimated: $${Math.round(annual).toLocaleString()}/yr at ${apyN}% APY`:'Enter amount to see estimated return';
+}
+
+function openLendingDrawer(assetId){
+  const asset=TABLE_ASSETS.find(a=>a.id===assetId);if(!asset)return;
+  currentLendingAsset=asset;
+  const lp=LENDING[assetId]||{apy:'4.0%',apyN:4.0,desc:'Institutional lending.'};
+  document.getElementById('drawer').innerHTML=`
+    <div class="dr-hd">
+      <div class="dr-hd-left"><div class="dr-ico">${asset.sym}</div><div><div class="dr-asset-nm">${asset.nm}</div><div class="dr-prod-label">Lending</div></div></div>
+      <button class="dr-close" onclick="closeDrawer()">×</button>
+    </div>
+    <div class="dr-body">
+      <div class="dr-section">
+        <div class="dr-sec-title">Rate</div>
+        <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:700;color:var(--orange);letter-spacing:-1px">${lp.apy}</span>
+          <span style="font-size:14px;color:var(--t3)">APY · fixed</span>
+        </div>
+        <div style="font-size:12px;color:var(--t4)">${lp.desc}</div>
+      </div>
+      <div class="dr-section">
+        <div class="dr-sec-title">Amount</div>
+        <div class="amount-field">
+          <div class="af-label">Enter amount to lend</div>
+          <div class="af-row">
+            <input class="af-input" id="lnd-amt" type="number" placeholder="0" min="0" step="any" oninput="updateLndEst(${lp.apyN})">
+            <span class="af-ticker">${asset.ticker}</span>
+            ${asset.balance?`<button class="af-max" onclick="fillMax('lnd-amt','${asset.balance}','${asset.ticker}');updateLndEst(${lp.apyN})">Max</button>`:''}
+          </div>
+          <div class="af-usd" id="lnd-usd">≈ $0</div>
+        </div>
+        <div class="estimate-block">
+          <div class="est-row"><span class="est-lbl">Annual return</span><span class="est-val big" id="lnd-annual">$0/yr</span></div>
+          <div class="est-row"><span class="est-lbl">Monthly</span><span class="est-val" id="lnd-monthly">$0/mo</span></div>
+        </div>
+      </div>
+      <div class="dr-info-grid">
+        <div class="dr-info-cell"><div class="di-lbl">Rate type</div><div class="di-val">Fixed</div></div>
+        <div class="dr-info-cell"><div class="di-lbl">Term</div><div class="di-val">30 days</div></div>
+        <div class="dr-info-cell"><div class="di-lbl">Counterparty</div><div class="di-val">Institutional</div></div>
+        <div class="dr-info-cell"><div class="di-lbl">Collateral</div><div class="di-val">Overcollateralized</div></div>
+      </div>
+      <div class="dr-trust">🔒 Rate locked at signing. Nothing moves without your multi-sig approval.</div>
+    </div>
+    <div class="dr-foot">
+      <button class="dr-submit" style="background:var(--orange)">Submit for approval →</button>
+      <button class="dr-cancel" onclick="closeDrawer()">Cancel</button>
+    </div>`;
+  openDrawer(false);
+}
+function updateLndEst(apyN){
+  const asset=currentLendingAsset;if(!asset)return;
+  const amt=parseFloat(document.getElementById('lnd-amt')?.value)||0;
+  const usd=amt*(PRICES[asset.ticker]||1);
+  const annual=usd*(apyN/100);
+  document.getElementById('lnd-usd').textContent='≈ $'+usd.toLocaleString(undefined,{maximumFractionDigits:0});
+  document.getElementById('lnd-annual').textContent='$'+Math.round(annual).toLocaleString()+'/yr';
+  document.getElementById('lnd-monthly').textContent='$'+Math.round(annual/12).toLocaleString()+'/mo';
+}
+
+function openBuyDrawer(assetId){
+  const asset=TABLE_ASSETS.find(a=>a.id===assetId);if(!asset)return;
+  document.getElementById('drawer').innerHTML=`
+    <div class="dr-hd">
+      <div class="dr-hd-left"><div class="dr-ico" style="opacity:.6">${asset.sym}</div><div><div class="dr-asset-nm">${asset.nm}</div><div class="dr-prod-label">Acquire · ${asset.ticker}</div></div></div>
+      <button class="dr-close" onclick="closeDrawer()">×</button>
+    </div>
+    <div class="buy-placeholder">
+      <div class="bp-icon">${asset.sym}</div>
+      <div class="bp-title">Buy ${asset.nm}</div>
+      <div class="bp-note">You don't currently hold ${asset.ticker}. Your standard buy flow will open here with ${asset.ticker} pre-selected.</div>
+      <button class="bp-btn" onclick="alert('→ Standard buy flow · ${asset.ticker} pre-selected')">Continue to buy ${asset.ticker} →</button>
+    </div>`;
+  openDrawer(false);
+}
+
+function fillMax(id,balance,ticker){
+  const num=parseFloat(balance.replace(/[^0-9.]/g,''))||0;
+  const el=document.getElementById(id);
+  if(el){el.value=num;el.dispatchEvent(new Event('input'));}
+}
+
+/* ═══ GLOBAL CLICK ═══ */
+document.addEventListener('click',()=>{
+  if(filterPanelOpen){
+    document.getElementById('filter-panel').classList.remove('open');
+    document.getElementById('filter-chev').classList.remove('open');
+    filterPanelOpen=false;
+  }
+  hideApyTT();
+});
+
+/* ═══ INIT ═══ */
+document.getElementById('tab-desc').textContent=TAB_DESCS[currentOpt];
+renderCards();
+renderMatrix();
+renderFAQ();
+let rt;
+window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(currentView==='projections')buildProjChart();},80);});
+</script>
+</body>
+</html>
